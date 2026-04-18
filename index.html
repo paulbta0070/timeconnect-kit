@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TimeConnect UI Kit</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: #F5F5F5; padding: 40px; color: #111; }
+  .kit { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px; }
+
+  /* SECTION HEADER */
+  .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 2px solid #4338CA; }
+  .section-number { font-size: 11px; font-family: 'DM Mono', monospace; color: #4338CA; font-weight: 500; background: #EEF2FF; padding: 3px 8px; border-radius: 20px; }
+  .section-title { font-size: 18px; font-weight: 600; color: #111; }
+
+  /* COVER */
+  .cover-hero { background: #4338CA; border-radius: 16px; padding: 28px; color: #fff; position: relative; overflow: hidden; margin-bottom: 12px; }
+  .cover-hero::before { content:''; position:absolute; top:-40px; right:-40px; width:160px; height:160px; border-radius:50%; background:rgba(255,255,255,0.07); }
+  .cover-hero::after { content:''; position:absolute; bottom:-30px; left:40%; width:100px; height:100px; border-radius:50%; background:rgba(255,255,255,0.05); }
+  .cover-logo { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+  .cover-name { font-size:24px; font-weight:600; }
+  .cover-tagline { font-size:14px; opacity:0.75; margin-bottom:20px; }
+  .cover-badges { display:flex; gap:8px; margin-bottom:20px; }
+  .cover-badge { font-size:11px; padding:4px 12px; border-radius:20px; font-family:'DM Mono', monospace; }
+  .badge-stable { background:rgba(100,255,180,0.2); color:#6DFFC6; }
+  .badge-wip { background:rgba(255,200,0,0.2); color:#FFD700; }
+  .cover-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:20px; }
+  .cover-cell { background:rgba(255,255,255,0.08); border-radius:10px; padding:12px; }
+  .cover-cell-label { font-size:10px; opacity:0.6; font-family:'DM Mono',monospace; margin-bottom:4px; }
+  .cover-cell-value { font-size:13px; font-weight:500; }
+  .cover-screens { display:flex; flex-direction:column; gap:6px; }
+  .cover-screen-item { display:flex; align-items:center; gap:8px; font-size:13px; color:rgba(255,255,255,0.8); }
+  .cover-dot { width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,0.4); flex-shrink:0; }
+  .cover-desc { background:#fff; border-radius:12px; padding:16px; font-size:13px; color:#555; line-height:1.7; }
+
+  /* TOKENS */
+  .token-block { margin-bottom:24px; }
+  .token-label { font-size:11px; font-weight:500; letter-spacing:0.1em; color:#888; font-family:'DM Mono',monospace; text-transform:uppercase; margin-bottom:10px; }
+  .color-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; }
+  .color-swatch { height:44px; border-radius:8px; }
+  .color-name { font-size:9px; color:#888; text-align:center; margin-top:4px; font-family:'DM Mono',monospace; }
+  .semantic-row { display:flex; gap:8px; flex-wrap:wrap; }
+  .semantic-chip { font-size:12px; padding:6px 14px; border-radius:8px; font-family:'DM Mono',monospace; }
+  .type-scale { display:flex; flex-direction:column; gap:8px; }
+  .type-row { display:flex; align-items:baseline; gap:16px; padding-bottom:8px; border-bottom:1px solid #EEE; }
+  .type-sample { color:#111; line-height:1; }
+  .type-meta { font-size:11px; color:#888; font-family:'DM Mono',monospace; }
+  .spacing-demo { display:flex; align-items:flex-end; gap:8px; }
+  .spacing-block { background:#4338CA; opacity:0.25; border-radius:4px; }
+  .spacing-label { font-size:9px; color:#888; font-family:'DM Mono',monospace; text-align:center; margin-top:4px; }
+  .radius-demo { display:flex; gap:12px; align-items:center; }
+  .radius-box { background:#EEF2FF; border:1px solid #C7D2FE; width:48px; height:48px; }
+  .radius-label { font-size:9px; color:#888; font-family:'DM Mono',monospace; text-align:center; margin-top:4px; }
+
+  /* FOUNDATIONS */
+  .palette-strip { display:flex; gap:4px; margin-bottom:6px; }
+  .palette-chip { height:36px; flex:1; border-radius:6px; }
+  .grid-demo { background:#F0F0F0; border-radius:10px; padding:12px; display:grid; grid-template-columns:repeat(8,1fr); gap:4px; height:56px; margin-bottom:4px; }
+  .grid-col { background:#4338CA; opacity:0.15; border-radius:3px; }
+  .icon-row { display:flex; gap:10px; flex-wrap:wrap; }
+  .icon-box { width:40px; height:40px; border:1px solid #DDD; border-radius:8px; background:#fff; display:flex; align-items:center; justify-content:center; }
+  .elevation-row { display:flex; gap:16px; align-items:flex-end; }
+  .el-box { background:#fff; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:11px; color:#888; font-family:'DM Mono',monospace; }
+
+  /* COMPONENTS */
+  .comp-block { background:#fff; border-radius:12px; border:1px solid #EEE; padding:20px; margin-bottom:16px; }
+  .comp-label { font-size:10px; font-weight:500; letter-spacing:0.1em; color:#888; font-family:'DM Mono',monospace; text-transform:uppercase; margin-bottom:14px; }
+  .comp-row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .btn-primary { background:#4338CA; color:#fff; border:none; border-radius:8px; padding:10px 20px; font-size:13px; font-weight:500; font-family:'DM Sans',sans-serif; cursor:pointer; }
+  .btn-secondary { background:#EEF2FF; color:#4338CA; border:none; border-radius:8px; padding:10px 20px; font-size:13px; font-weight:500; font-family:'DM Sans',sans-serif; cursor:pointer; }
+  .btn-warning { background:#FEF9C3; color:#92400E; border:none; border-radius:8px; padding:10px 20px; font-size:13px; font-weight:500; font-family:'DM Sans',sans-serif; cursor:pointer; }
+  .btn-ghost { background:transparent; color:#4338CA; border:1px solid #4338CA; border-radius:8px; padding:9px 18px; font-size:13px; font-weight:500; font-family:'DM Sans',sans-serif; cursor:pointer; }
+  .btn-danger-soft { background:#FEE2E2; color:#991B1B; border:none; border-radius:8px; padding:10px 20px; font-size:13px; font-weight:500; font-family:'DM Sans',sans-serif; cursor:pointer; }
+  .btn-accept { background:#16A34A; color:#fff; border:none; border-radius:8px; padding:10px 24px; font-size:13px; font-weight:500; font-family:'DM Sans',sans-serif; cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
+  .btn-reject { background:#DC2626; color:#fff; border:none; border-radius:8px; padding:10px 24px; font-size:13px; font-weight:500; font-family:'DM Sans',sans-serif; cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
+  .tag-pill { font-size:12px; padding:4px 12px; border-radius:20px; display:inline-flex; align-items:center; gap:4px; }
+  .tag-pending { background:#FEF9C3; color:#92400E; }
+  .tag-accepted { background:#DCFCE7; color:#166534; }
+  .tag-rejected { background:#FEE2E2; color:#991B1B; }
+  .tag-time { background:#F0FDF4; color:#166534; }
+  .input-field { border:1px solid #DDD; border-radius:8px; padding:10px 14px; font-size:13px; font-family:'DM Sans',sans-serif; color:#111; background:#fff; width:200px; }
+  .input-error { border-color:#DC2626; }
+  .avatar { width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:600; }
+
+  /* PATTERNS */
+  .pattern-block { background:#F8F8F8; border-radius:14px; padding:24px; margin-bottom:20px; }
+  .pattern-label { font-size:10px; font-weight:500; letter-spacing:0.1em; color:#888; font-family:'DM Mono',monospace; text-transform:uppercase; margin-bottom:16px; }
+  .screen-nav { display:flex; align-items:center; gap:10px; padding-bottom:12px; border-bottom:1px solid #EEE; margin-bottom:16px; }
+  .back-btn { width:32px; height:32px; border-radius:8px; border:1px solid #DDD; background:#fff; display:flex; align-items:center; justify-content:center; }
+  .screen-title { font-size:16px; font-weight:600; color:#111; display:flex; align-items:center; gap:8px; }
+  .nav-bar { display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid #EEE; margin-bottom:16px; }
+  .nav-brand { display:flex; align-items:center; gap:8px; font-weight:600; font-size:15px; color:#111; }
+  .nav-actions { display:flex; gap:8px; }
+  .login-card { background:#fff; border-radius:14px; padding:28px; border:1px solid #EEE; max-width:340px; }
+  .login-center { text-align:center; margin-bottom:20px; }
+  .login-title { font-size:20px; font-weight:600; color:#111; margin:8px 0 4px; }
+  .login-sub { font-size:13px; color:#888; }
+  .form-title { font-size:17px; font-weight:600; color:#111; margin-bottom:16px; }
+  .form-group { margin-bottom:12px; }
+  .form-label { font-size:12px; color:#555; margin-bottom:5px; display:block; }
+  .form-input { border:1px solid #DDD; border-radius:8px; padding:10px 14px; font-size:13px; font-family:'DM Sans',sans-serif; color:#111; background:#fff; width:100%; }
+  .sol-card { background:#fff; border:1px solid #EEE; border-radius:10px; padding:16px; margin-bottom:10px; }
+  .sol-header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; }
+  .sol-title { font-size:15px; font-weight:600; color:#111; }
+  .sol-provider { font-size:12px; color:#888; margin-bottom:8px; }
+  .sol-footer { display:flex; justify-content:space-between; align-items:center; }
+  .sol-time { font-size:12px; color:#888; display:flex; align-items:center; gap:4px; }
+  .sol-date { font-size:11px; color:#AAA; }
+  .gest-card { background:#fff; border:1px solid #EEE; border-radius:10px; padding:16px; margin-bottom:10px; }
+  .gest-title { font-size:15px; font-weight:600; color:#111; margin-bottom:6px; }
+  .gest-meta { font-size:12px; color:#888; margin-bottom:4px; display:flex; align-items:center; gap:6px; }
+  .gest-actions { display:flex; gap:10px; margin-top:14px; }
+  .gest-btn-accept { background:#16A34A; color:#fff; border:none; border-radius:8px; padding:10px 0; font-size:13px; font-weight:500; font-family:'DM Sans',sans-serif; cursor:pointer; flex:1; display:flex; align-items:center; justify-content:center; gap:6px; }
+  .gest-btn-reject { background:#DC2626; color:#fff; border:none; border-radius:8px; padding:10px 0; font-size:13px; font-weight:500; font-family:'DM Sans',sans-serif; cursor:pointer; flex:1; display:flex; align-items:center; justify-content:center; gap:6px; }
+  .modal-overlay { background:rgba(67,56,202,0.08); border-radius:12px; padding:20px; display:flex; justify-content:center; }
+  .modal-box { background:#fff; border-radius:12px; padding:20px; width:280px; border:1px solid #EEE; box-shadow:0 4px 20px rgba(0,0,0,0.08); }
+  .modal-title { font-size:15px; font-weight:600; color:#111; margin-bottom:8px; }
+  .modal-desc { font-size:13px; color:#666; margin-bottom:16px; line-height:1.6; }
+  .modal-btns { display:flex; gap:8px; justify-content:flex-end; }
+
+  /* PLAYGROUND */
+  .play-zone { border:2px dashed #C7D2FE; border-radius:14px; padding:32px; text-align:center; background:#FAFBFF; }
+  .play-title { font-size:28px; margin-bottom:10px; }
+  .play-desc { font-size:13px; color:#888; line-height:1.7; }
+  .play-hint { font-size:11px; color:#AAA; font-family:'DM Mono',monospace; margin-top:10px; }
+  .play-cards { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px; }
+  .play-card { background:#fff; border:1px solid #EEE; border-radius:10px; padding:16px; }
+  .play-card-label { font-size:10px; color:#AAA; font-family:'DM Mono',monospace; margin-bottom:8px; }
+  .play-bar { height:8px; border-radius:4px; margin-bottom:6px; }
+
+  /* CHANGELOG */
+  .cl-table { background:#fff; border-radius:12px; border:1px solid #EEE; overflow:hidden; }
+  .cl-row { display:flex; gap:0; border-bottom:1px solid #EEE; }
+  .cl-row:last-child { border-bottom:none; }
+  .cl-version { font-size:13px; font-weight:500; color:#4338CA; font-family:'DM Mono',monospace; padding:14px 16px; min-width:70px; border-right:1px solid #EEE; background:#FAFBFF; }
+  .cl-date { font-size:12px; color:#AAA; font-family:'DM Mono',monospace; padding:14px 16px; min-width:100px; border-right:1px solid #EEE; }
+  .cl-note { font-size:13px; color:#555; padding:14px 16px; line-height:1.5; }
+
+  .divider { height:1px; background:#EEE; margin:20px 0; }
+</style>
+</head>
+<body>
+<div class="kit">
+
+  <!-- 1. COVER -->
+  <div>
+    <div class="section-header">
+      <span class="section-number">01</span>
+      <span class="section-title">Cover</span>
+    </div>
+    <div class="cover-hero">
+      <div class="cover-logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="11" stroke="white" stroke-width="1.8"/><path d="M14 7v7l4 3" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span class="cover-name">TimeConnect</span>
+      </div>
+      <div class="cover-tagline">Intercambia servicios con tu tiempo</div>
+      <div class="cover-badges">
+        <span class="cover-badge badge-stable">v1.0 stable</span>
+        <span class="cover-badge badge-wip">v2.0 wip</span>
+      </div>
+      <div class="cover-grid">
+        <div class="cover-cell"><div class="cover-cell-label">Tipo</div><div class="cover-cell-value">Web App</div></div>
+        <div class="cover-cell"><div class="cover-cell-label">Fecha</div><div class="cover-cell-value">Abril 2026</div></div>
+        <div class="cover-cell"><div class="cover-cell-label">Estado</div><div class="cover-cell-value">Prototipo AF</div></div>
+      </div>
+      <div class="cover-screens">
+        <div class="cover-screen-item"><div class="cover-dot"></div>Login · Registro</div>
+        <div class="cover-screen-item"><div class="cover-dot"></div>Home — servicios disponibles</div>
+        <div class="cover-screen-item"><div class="cover-dot"></div>Mis Solicitudes</div>
+        <div class="cover-screen-item"><div class="cover-dot"></div>Gestionar Solicitudes</div>
+      </div>
+    </div>
+    <div class="cover-desc">
+      Banco de tiempo comunitario. Los usuarios publican y solicitan servicios pagados con <strong style="color:#4338CA;">horas</strong> en lugar de dinero. Proveedores pueden aceptar o rechazar solicitudes entrantes.
+    </div>
+  </div>
+
+  <!-- 2. TOKENS -->
+  <div>
+    <div class="section-header">
+      <span class="section-number">02</span>
+      <span class="section-title">Tokens</span>
+    </div>
+    <div class="token-block">
+      <div class="token-label">Color — Primarios (Indigo)</div>
+      <div class="color-grid">
+        <div><div class="color-swatch" style="background:#EEF2FF;border:1px solid #C7D2FE;"></div><div class="color-name">50</div></div>
+        <div><div class="color-swatch" style="background:#C7D2FE;"></div><div class="color-name">200</div></div>
+        <div><div class="color-swatch" style="background:#818CF8;"></div><div class="color-name">400</div></div>
+        <div><div class="color-swatch" style="background:#4F46E5;"></div><div class="color-name">600</div></div>
+        <div><div class="color-swatch" style="background:#4338CA;border:2px solid #111;"></div><div class="color-name">700 ★</div></div>
+        <div><div class="color-swatch" style="background:#3730A3;"></div><div class="color-name">800</div></div>
+        <div><div class="color-swatch" style="background:#1E1B4B;"></div><div class="color-name">950</div></div>
+      </div>
+    </div>
+    <div class="token-block">
+      <div class="token-label">Color — Semánticos</div>
+      <div class="semantic-row">
+        <span class="semantic-chip" style="background:#FEF9C3;color:#92400E;">⚠ pending</span>
+        <span class="semantic-chip" style="background:#DCFCE7;color:#166534;">✓ accepted</span>
+        <span class="semantic-chip" style="background:#FEE2E2;color:#991B1B;">✕ rejected</span>
+        <span class="semantic-chip" style="background:#16A34A;color:#fff;">btn aceptar</span>
+        <span class="semantic-chip" style="background:#DC2626;color:#fff;">btn rechazar</span>
+      </div>
+    </div>
+    <div class="token-block">
+      <div class="token-label">Tipografía</div>
+      <div class="type-scale">
+        <div class="type-row"><span class="type-sample" style="font-size:26px;font-weight:600;">DM Sans 600</span><span class="type-meta">Títulos y headings</span></div>
+        <div class="type-row"><span class="type-sample" style="font-size:20px;font-weight:500;">DM Sans 500</span><span class="type-meta">Subtítulos y labels</span></div>
+        <div class="type-row"><span class="type-sample" style="font-size:15px;font-weight:400;">DM Sans 400</span><span class="type-meta">Body text 15px</span></div>
+        <div class="type-row"><span class="type-sample" style="font-size:13px;font-weight:400;">DM Sans 400</span><span class="type-meta">Secondary text 13px</span></div>
+        <div class="type-row"><span class="type-sample" style="font-size:11px;color:#888;font-weight:400;">DM Sans 400</span><span class="type-meta">Caption 11px</span></div>
+        <div class="type-row"><span class="type-sample" style="font-size:12px;font-family:'DM Mono',monospace;">DM Mono 400</span><span class="type-meta">Labels, versiones, fechas</span></div>
+      </div>
+    </div>
+    <div class="token-block">
+      <div class="token-label">Espaciado</div>
+      <div class="spacing-demo">
+        <div><div class="spacing-block" style="width:4px;height:4px;"></div><div class="spacing-label">4px</div></div>
+        <div><div class="spacing-block" style="width:8px;height:8px;"></div><div class="spacing-label">8px</div></div>
+        <div><div class="spacing-block" style="width:12px;height:12px;"></div><div class="spacing-label">12px</div></div>
+        <div><div class="spacing-block" style="width:16px;height:16px;"></div><div class="spacing-label">16px</div></div>
+        <div><div class="spacing-block" style="width:24px;height:24px;"></div><div class="spacing-label">24px</div></div>
+        <div><div class="spacing-block" style="width:32px;height:32px;"></div><div class="spacing-label">32px</div></div>
+        <div><div class="spacing-block" style="width:48px;height:48px;"></div><div class="spacing-label">48px</div></div>
+      </div>
+    </div>
+    <div class="token-block">
+      <div class="token-label">Border Radius</div>
+      <div class="radius-demo">
+        <div style="text-align:center;"><div class="radius-box" style="border-radius:4px;"></div><div class="radius-label">sm 4px</div></div>
+        <div style="text-align:center;"><div class="radius-box" style="border-radius:8px;"></div><div class="radius-label">md 8px</div></div>
+        <div style="text-align:center;"><div class="radius-box" style="border-radius:10px;"></div><div class="radius-label">lg 10px</div></div>
+        <div style="text-align:center;"><div class="radius-box" style="border-radius:14px;"></div><div class="radius-label">xl 14px</div></div>
+        <div style="text-align:center;"><div class="radius-box" style="border-radius:50%;width:48px;height:48px;"></div><div class="radius-label">full</div></div>
+        <div style="text-align:center;"><div style="width:72px;height:28px;background:#EEF2FF;border:1px solid #C7D2FE;border-radius:20px;"></div><div class="radius-label">pill 20px</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. FOUNDATIONS -->
+  <div>
+    <div class="section-header">
+      <span class="section-number">03</span>
+      <span class="section-title">Foundations</span>
+    </div>
+    <div class="token-label">Paleta visual completa</div>
+    <div class="palette-strip">
+      <div class="palette-chip" style="background:#EEF2FF;"></div>
+      <div class="palette-chip" style="background:#818CF8;"></div>
+      <div class="palette-chip" style="background:#4338CA;"></div>
+      <div class="palette-chip" style="background:#1E1B4B;"></div>
+      <div class="palette-chip" style="background:#DCFCE7;"></div>
+      <div class="palette-chip" style="background:#16A34A;"></div>
+      <div class="palette-chip" style="background:#FEF9C3;"></div>
+      <div class="palette-chip" style="background:#FCA5A5;"></div>
+      <div class="palette-chip" style="background:#DC2626;"></div>
+    </div>
+    <div class="divider"></div>
+    <div class="token-label">Grid — 8 columnas</div>
+    <div class="grid-demo">
+      <div class="grid-col"></div><div class="grid-col"></div><div class="grid-col"></div><div class="grid-col"></div>
+      <div class="grid-col"></div><div class="grid-col"></div><div class="grid-col"></div><div class="grid-col"></div>
+    </div>
+    <div style="font-size:11px;color:#AAA;font-family:'DM Mono',monospace;margin-bottom:20px;">Gutter: 16px · Margin: 24px · Cols: 8</div>
+    <div class="token-label">Iconografía base</div>
+    <div class="icon-row" style="margin-bottom:20px;">
+      <div class="icon-box"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="#4338CA" stroke-width="1.4"/><path d="M9 5v4l3 2" stroke="#4338CA" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+      <div class="icon-box"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2a5 5 0 100 10A5 5 0 009 2z" stroke="#4338CA" stroke-width="1.4"/><path d="M2 17c0-3.5 3-5 7-5s7 1.5 7 5" stroke="#4338CA" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+      <div class="icon-box"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 5h14M2 9h10M2 13h6" stroke="#4338CA" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+      <div class="icon-box"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="#16A34A" stroke-width="1.4"/><path d="M6 9l2.5 2.5 4-4" stroke="#16A34A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="icon-box"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="#DC2626" stroke-width="1.4"/><path d="M6 6l6 6M12 6l-6 6" stroke="#DC2626" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+      <div class="icon-box"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="#92400E" stroke-width="1.4"/><path d="M9 6v5M9 13v.5" stroke="#92400E" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+      <div class="icon-box"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="3" y="2" width="12" height="14" rx="2" stroke="#4338CA" stroke-width="1.4"/><path d="M6 6h6M6 9h4" stroke="#4338CA" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+    </div>
+    <div class="token-label">Elevation (sombras)</div>
+    <div class="elevation-row">
+      <div style="text-align:center;"><div class="el-box" style="width:60px;height:48px;box-shadow:none;border:1px solid #EEE;">0</div><div style="font-size:10px;color:#AAA;font-family:'DM Mono',monospace;margin-top:6px;">flat</div></div>
+      <div style="text-align:center;"><div class="el-box" style="width:60px;height:54px;box-shadow:0 1px 4px rgba(67,56,202,0.1);">1</div><div style="font-size:10px;color:#AAA;font-family:'DM Mono',monospace;margin-top:6px;">card</div></div>
+      <div style="text-align:center;"><div class="el-box" style="width:60px;height:60px;box-shadow:0 4px 14px rgba(67,56,202,0.15);">2</div><div style="font-size:10px;color:#AAA;font-family:'DM Mono',monospace;margin-top:6px;">modal</div></div>
+      <div style="text-align:center;"><div class="el-box" style="width:60px;height:66px;box-shadow:0 8px 28px rgba(67,56,202,0.2);">3</div><div style="font-size:10px;color:#AAA;font-family:'DM Mono',monospace;margin-top:6px;">overlay</div></div>
+    </div>
+  </div>
+
+  <!-- 4. COMPONENTS -->
+  <div>
+    <div class="section-header">
+      <span class="section-number">04</span>
+      <span class="section-title">Components</span>
+    </div>
+    <div class="comp-block">
+      <div class="comp-label">Buttons — acción principal</div>
+      <div class="comp-row">
+        <button class="btn-primary">+ Publicar servicio</button>
+        <button class="btn-secondary">Mis solicitudes</button>
+        <button class="btn-warning">Gestionar</button>
+        <button class="btn-ghost">Ver más</button>
+        <button class="btn-danger-soft">Salir</button>
+      </div>
+    </div>
+    <div class="comp-block">
+      <div class="comp-label">Buttons — Aceptar / Rechazar (exclusivos de Gestionar)</div>
+      <div class="comp-row">
+        <button class="btn-accept">
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="6.5" stroke="white" stroke-width="1.3"/><path d="M4.5 7.5l2.5 2.5 3.5-3.5" stroke="white" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Aceptar
+        </button>
+        <button class="btn-reject">
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="6.5" stroke="white" stroke-width="1.3"/><path d="M5 5l5 5M10 5l-5 5" stroke="white" stroke-width="1.3" stroke-linecap="round"/></svg>
+          Rechazar
+        </button>
+      </div>
+    </div>
+    <div class="comp-block">
+      <div class="comp-label">Status Tags</div>
+      <div class="comp-row">
+        <span class="tag-pill tag-pending">⚠ Pendiente</span>
+        <span class="tag-pill tag-accepted">✓ Aceptado</span>
+        <span class="tag-pill tag-rejected">✕ Rechazado</span>
+        <span class="tag-pill tag-time">⏱ 2 horas</span>
+      </div>
+    </div>
+    <div class="comp-block">
+      <div class="comp-label">Inputs</div>
+      <div class="comp-row">
+        <div><div class="form-label">Normal</div><input class="input-field" placeholder="tu@email.com" readonly/></div>
+        <div><div class="form-label">Error</div><input class="input-field input-error" value="correo-invalido" readonly/></div>
+        <div><div class="form-label">Password</div><input class="input-field" type="password" value="password" readonly/></div>
+      </div>
+    </div>
+    <div class="comp-block">
+      <div class="comp-label">Avatars</div>
+      <div class="comp-row">
+        <div class="avatar" style="background:#EEF2FF;color:#4338CA;">JP</div>
+        <div class="avatar" style="background:#DCFCE7;color:#166534;">MC</div>
+        <div class="avatar" style="background:#FEF9C3;color:#92400E;">AL</div>
+        <div class="avatar" style="background:#FEE2E2;color:#991B1B;">RG</div>
+      </div>
+    </div>
+    <div class="comp-block">
+      <div class="comp-label">Nav Bar principal</div>
+      <div class="nav-bar">
+        <div class="nav-brand">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="#4338CA" stroke-width="1.4"/><path d="M9 5v4l3 2" stroke="#4338CA" stroke-width="1.4" stroke-linecap="round"/></svg>
+          TimeConnect
+        </div>
+        <div class="nav-actions">
+          <button class="btn-ghost" style="padding:6px 14px;font-size:12px;">Perfil</button>
+          <button class="btn-danger-soft" style="padding:6px 14px;font-size:12px;">Salir</button>
+        </div>
+      </div>
+    </div>
+    <div class="comp-block">
+      <div class="comp-label">Nav Bar sub-página (con back button)</div>
+      <div class="screen-nav" style="border-bottom:none;margin-bottom:0;">
+        <div class="back-btn">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 2L4 6l4 4" stroke="#888" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="screen-title">
+          <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><circle cx="8.5" cy="8.5" r="6.5" stroke="#4338CA" stroke-width="1.3"/><path d="M8.5 5v3.5l2.5 2" stroke="#4338CA" stroke-width="1.3" stroke-linecap="round"/></svg>
+          Mis Solicitudes
+        </div>
+      </div>
+    </div>
+    <div class="comp-block">
+      <div class="comp-label">Card — servicio disponible (Home)</div>
+      <div class="sol-card" style="max-width:400px;">
+        <div class="sol-title">Clases de español</div>
+        <div class="sol-provider">Aprende español con un profesor nativo</div>
+        <div class="sol-footer">
+          <span class="tag-pill tag-time">⏱ 2 horas</span>
+          <button class="btn-primary" style="padding:6px 16px;font-size:12px;">Solicitar</button>
+        </div>
+      </div>
+    </div>
+    <div class="comp-block">
+      <div class="comp-label">Card — solicitud enviada (Mis Solicitudes)</div>
+      <div class="sol-card" style="max-width:500px;">
+        <div class="sol-header">
+          <div><div class="sol-title">Clases de español</div><div class="sol-provider">Proveedor: María González</div></div>
+          <span class="tag-pill tag-pending">⚠ Pendiente</span>
+        </div>
+        <div class="sol-footer">
+          <span class="sol-time">⏱ 2 horas</span>
+          <span class="sol-date">Solicitado el 14/4/2026</span>
+        </div>
+      </div>
+      <div class="sol-card" style="max-width:500px;">
+        <div class="sol-header">
+          <div><div class="sol-title">Reparación de computadoras</div><div class="sol-provider">Proveedor: Carlos Ruiz</div></div>
+          <span class="tag-pill tag-accepted">✓ Aceptado</span>
+        </div>
+        <div class="sol-footer">
+          <span class="sol-time">⏱ 3 horas</span>
+          <span class="sol-date">Solicitado el 11/4/2026</span>
+        </div>
+      </div>
+      <div class="sol-card" style="max-width:500px;">
+        <div class="sol-header">
+          <div><div class="sol-title">Clases de cocina</div><div class="sol-provider">Proveedor: Ana Martínez</div></div>
+          <span class="tag-pill tag-rejected">✕ Rechazado</span>
+        </div>
+        <div class="sol-footer">
+          <span class="sol-time">⏱ 1.5 horas</span>
+          <span class="sol-date">Solicitado el 9/4/2026</span>
+        </div>
+      </div>
+    </div>
+    <div class="comp-block">
+      <div class="comp-label">Card — solicitud recibida (Gestionar Solicitudes)</div>
+      <div class="gest-card" style="max-width:500px;">
+        <div class="gest-title">Clases de guitarra</div>
+        <div class="gest-meta">👤 Solicitado por: Pedro López</div>
+        <div class="gest-meta">⏱ 2 horas · 16/4/2026</div>
+        <div class="gest-actions">
+          <button class="gest-btn-accept">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="white" stroke-width="1.2"/><path d="M4.5 7l2 2 3-3" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Aceptar
+          </button>
+          <button class="gest-btn-reject">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="white" stroke-width="1.2"/><path d="M4.5 4.5l5 5M9.5 4.5l-5 5" stroke="white" stroke-width="1.2" stroke-linecap="round"/></svg>
+            Rechazar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. PATTERNS -->
+  <div>
+    <div class="section-header">
+      <span class="section-number">05</span>
+      <span class="section-title">Patterns</span>
+    </div>
+
+    <div class="pattern-block">
+      <div class="pattern-label">Login</div>
+      <div class="login-card">
+        <div class="login-center">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="13" stroke="#888" stroke-width="1.8"/><path d="M16 8v8l5 3.5" stroke="#888" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <div class="login-title">TimeConnect</div>
+          <div class="login-sub">Intercambia servicios con tu tiempo</div>
+        </div>
+        <div class="form-title">Iniciar sesión</div>
+        <div class="form-group"><label class="form-label">Correo electrónico</label><input class="form-input" placeholder="tu@email.com" readonly/></div>
+        <div class="form-group"><label class="form-label">Contraseña</label><input class="form-input" type="password" value="password" readonly/></div>
+        <button class="btn-primary" style="width:100%;padding:12px;margin-top:4px;">Iniciar sesión</button>
+        <div style="text-align:center;margin-top:14px;font-size:13px;color:#888;">¿No tienes cuenta? <span style="color:#4338CA;font-weight:500;">Regístrate aquí</span></div>
+      </div>
+    </div>
+
+    <div class="pattern-block">
+      <div class="pattern-label">Registro</div>
+      <div class="login-card">
+        <div class="login-center">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="13" stroke="#888" stroke-width="1.8"/><path d="M16 8v8l5 3.5" stroke="#888" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <div class="login-title">TimeConnect</div>
+          <div class="login-sub">Intercambia servicios con tu tiempo</div>
+        </div>
+        <div class="form-title">Crear cuenta</div>
+        <div class="form-group"><label class="form-label">Nombre completo</label><input class="form-input" placeholder="Juan Pérez" readonly/></div>
+        <div class="form-group"><label class="form-label">Correo electrónico</label><input class="form-input" placeholder="tu@email.com" readonly/></div>
+        <div class="form-group"><label class="form-label">Contraseña</label><input class="form-input" type="password" value="password" readonly/></div>
+        <button class="btn-primary" style="width:100%;padding:12px;margin-top:4px;">Registrarse</button>
+        <div style="text-align:center;margin-top:14px;font-size:13px;color:#888;">¿Ya tienes cuenta? <span style="color:#4338CA;font-weight:500;">Inicia sesión aquí</span></div>
+      </div>
+    </div>
+
+    <div class="pattern-block">
+      <div class="pattern-label">Home — servicios disponibles</div>
+      <div class="nav-bar">
+        <div class="nav-brand"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="#4338CA" stroke-width="1.4"/><path d="M9 5v4l3 2" stroke="#4338CA" stroke-width="1.4" stroke-linecap="round"/></svg>TimeConnect</div>
+        <div class="nav-actions"><button class="btn-ghost" style="padding:6px 14px;font-size:12px;">Perfil</button><button class="btn-danger-soft" style="padding:6px 14px;font-size:12px;">Salir</button></div>
+      </div>
+      <div style="margin-bottom:16px;"><div style="font-size:20px;font-weight:600;color:#111;margin-bottom:4px;">Hola, Usuario 👋</div><div style="font-size:13px;color:#888;">Descubre servicios disponibles en tu comunidad</div></div>
+      <button class="btn-primary" style="width:100%;margin-bottom:8px;text-align:left;padding:12px 16px;">+ Publicar servicio</button>
+      <button class="btn-secondary" style="width:100%;margin-bottom:8px;text-align:left;padding:12px 16px;">📄 Mis solicitudes</button>
+      <button class="btn-warning" style="width:100%;margin-bottom:20px;text-align:left;padding:12px 16px;">📬 Gestionar solicitudes</button>
+      <div style="font-size:15px;font-weight:600;color:#111;margin-bottom:12px;">Servicios disponibles</div>
+      <div class="sol-card"><div class="sol-title">Clases de español</div><div class="sol-provider">Aprende español con un profesor nativo</div><div class="sol-footer"><span class="tag-pill tag-time">⏱ 2 horas</span><button class="btn-primary" style="padding:6px 16px;font-size:12px;">Solicitar</button></div></div>
+      <div class="sol-card"><div class="sol-title">Diseño de logo</div><div class="sol-provider">Logo profesional para tu proyecto</div><div class="sol-footer"><span class="tag-pill tag-time">⏱ 3 horas</span><button class="btn-primary" style="padding:6px 16px;font-size:12px;">Solicitar</button></div></div>
+    </div>
+
+    <div class="pattern-block">
+      <div class="pattern-label">Mis Solicitudes</div>
+      <div class="screen-nav"><div class="back-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 2L4 6l4 4" stroke="#888" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="screen-title"><svg width="17" height="17" viewBox="0 0 17 17" fill="none"><circle cx="8.5" cy="8.5" r="6.5" stroke="#4338CA" stroke-width="1.3"/><path d="M8.5 5v3.5l2.5 2" stroke="#4338CA" stroke-width="1.3" stroke-linecap="round"/></svg>Mis Solicitudes</div></div>
+      <div class="sol-card"><div class="sol-header"><div><div class="sol-title">Clases de español</div><div class="sol-provider">Proveedor: María González</div></div><span class="tag-pill tag-pending">⚠ Pendiente</span></div><div class="sol-footer"><span class="sol-time">⏱ 2 horas</span><span class="sol-date">Solicitado el 14/4/2026</span></div></div>
+      <div class="sol-card"><div class="sol-header"><div><div class="sol-title">Reparación de computadoras</div><div class="sol-provider">Proveedor: Carlos Ruiz</div></div><span class="tag-pill tag-accepted">✓ Aceptado</span></div><div class="sol-footer"><span class="sol-time">⏱ 3 horas</span><span class="sol-date">Solicitado el 11/4/2026</span></div></div>
+      <div class="sol-card"><div class="sol-header"><div><div class="sol-title">Clases de cocina</div><div class="sol-provider">Proveedor: Ana Martínez</div></div><span class="tag-pill tag-rejected">✕ Rechazado</span></div><div class="sol-footer"><span class="sol-time">⏱ 1.5 horas</span><span class="sol-date">Solicitado el 9/4/2026</span></div></div>
+      <div class="sol-card"><div class="sol-header"><div><div class="sol-title">Diseño gráfico</div><div class="sol-provider">Proveedor: Luis Fernández</div></div><span class="tag-pill tag-pending">⚠ Pendiente</span></div><div class="sol-footer"><span class="sol-time">⏱ 2 horas</span><span class="sol-date">Solicitado el 7/4/2026</span></div></div>
+    </div>
+
+    <div class="pattern-block">
+      <div class="pattern-label">Gestionar Solicitudes</div>
+      <div class="screen-nav"><div class="back-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 2L4 6l4 4" stroke="#888" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="screen-title"><svg width="17" height="17" viewBox="0 0 17 17" fill="none"><circle cx="8.5" cy="8.5" r="6.5" stroke="#4338CA" stroke-width="1.3"/><path d="M8.5 5v3.5l2.5 2" stroke="#4338CA" stroke-width="1.3" stroke-linecap="round"/></svg>Gestionar Solicitudes</div></div>
+      <div class="gest-card"><div class="gest-title">Clases de guitarra</div><div class="gest-meta">👤 Solicitado por: Pedro López</div><div class="gest-meta">⏱ 2 horas · 16/4/2026</div><div class="gest-actions"><button class="gest-btn-accept"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="white" stroke-width="1.2"/><path d="M4.5 7l2 2 3-3" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Aceptar</button><button class="gest-btn-reject"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="white" stroke-width="1.2"/><path d="M4.5 4.5l5 5M9.5 4.5l-5 5" stroke="white" stroke-width="1.2" stroke-linecap="round"/></svg>Rechazar</button></div></div>
+      <div class="gest-card"><div class="gest-title">Tutoría de matemáticas</div><div class="gest-meta">👤 Solicitado por: Laura Sánchez</div><div class="gest-meta">⏱ 1.5 horas · 15/4/2026</div><div class="gest-actions"><button class="gest-btn-accept"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="white" stroke-width="1.2"/><path d="M4.5 7l2 2 3-3" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Aceptar</button><button class="gest-btn-reject"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="white" stroke-width="1.2"/><path d="M4.5 4.5l5 5M9.5 4.5l-5 5" stroke="white" stroke-width="1.2" stroke-linecap="round"/></svg>Rechazar</button></div></div>
+    </div>
+
+    <div class="pattern-block">
+      <div class="pattern-label">Modal — confirmar solicitud</div>
+      <div class="modal-overlay">
+        <div class="modal-box">
+          <div class="modal-title">Confirmar solicitud</div>
+          <div class="modal-desc">Vas a usar <strong style="color:#4338CA;">2 horas</strong> de tu saldo para solicitar "Clases de español". ¿Confirmas?</div>
+          <div class="modal-btns">
+            <button class="btn-ghost" style="padding:8px 16px;font-size:12px;">Cancelar</button>
+            <button class="btn-primary" style="padding:8px 16px;font-size:12px;">Confirmar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. PLAYGROUND -->
+  <div>
+    <div class="section-header">
+      <span class="section-number">06</span>
+      <span class="section-title">Playground</span>
+    </div>
+    <div class="play-zone">
+      <div class="play-title">✦</div>
+      <div class="play-desc">Área libre para combinar tokens, components y patterns de TimeConnect<br>sin afectar las páginas de referencia del kit.</div>
+      <div class="play-hint">Ideas: perfil de usuario · publicar servicio · saldo de horas · notificaciones</div>
+    </div>
+    <div class="play-cards">
+      <div class="play-card"><div class="play-card-label">EXPERIMENTO A</div><div class="play-bar" style="background:#EEF2FF;width:80%;"></div><div class="play-bar" style="background:#EEF2FF;width:50%;"></div></div>
+      <div class="play-card"><div class="play-card-label">EXPERIMENTO B</div><div class="play-bar" style="background:#DCFCE7;width:90%;"></div><div class="play-bar" style="background:#DCFCE7;width:60%;"></div></div>
+    </div>
+  </div>
+
+  <!-- 7. CHANGELOG -->
+  <div>
+    <div class="section-header">
+      <span class="section-number">07</span>
+      <span class="section-title">Changelog</span>
+    </div>
+    <div class="cl-table">
+      <div class="cl-row"><div class="cl-version">v1.0</div><div class="cl-date">Abr 2026</div><div class="cl-note">Prototipo completo: Login, Registro, Home, Mis Solicitudes (estados pendiente/aceptado/rechazado), Gestionar Solicitudes (aceptar/rechazar), Modal de confirmación.</div></div>
+      <div class="cl-row"><div class="cl-version">v0.3</div><div class="cl-date">Mar 2026</div><div class="cl-note">Tokens definidos: indigo #4338CA como primario, semánticos de estado. Tipografía DM Sans + DM Mono.</div></div>
+      <div class="cl-row"><div class="cl-version">v0.2</div><div class="cl-date">Feb 2026</div><div class="cl-note">Wireframes del flujo: login → home → publicar → solicitar → gestionar.</div></div>
+      <div class="cl-row"><div class="cl-version">v0.1</div><div class="cl-date">Ene 2026</div><div class="cl-note">Concepto inicial de banco de tiempo comunitario. Intercambio de servicios en horas.</div></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
